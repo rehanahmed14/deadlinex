@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — DeadlineX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar">
+      <a href="dashboard.html" class="brand-mark">
+        <span class="brand-icon"><i data-lucide="calendar-clock" size="18"></i></span>
+        <span>DeadlineX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard"><span class="nav-link-inner"><i data-lucide="layout-dashboard" size="18"></i>Dashboard</span></a>
+        <a href="tasks.html" class="nav-link" data-page="tasks"><span class="nav-link-inner"><i data-lucide="check-square" size="18"></i>My Tasks</span></a>
+        <a href="planner.html" class="nav-link" data-page="planner"><span class="nav-link-inner"><i data-lucide="clock" size="18"></i>Study Planner</span></a>
+        <a href="calendar.html" class="nav-link" data-page="calendar"><span class="nav-link-inner"><i data-lucide="calendar" size="18"></i>Calendar</span></a>
+        <a href="notifications.html" class="nav-link" data-page="notifications">
+          <span class="nav-link-inner"><i data-lucide="bell" size="18"></i>Notifications</span>
+          <span class="nav-badge hidden" id="sidebarNotifBadge">0</span>
+        </a>
+        <a href="analytics.html" class="nav-link" data-page="analytics"><span class="nav-link-inner"><i data-lucide="bar-chart-3" size="18"></i>Analytics</span></a>
+        <a href="profile.html" class="nav-link" data-page="profile"><span class="nav-link-inner"><i data-lucide="settings" size="18"></i>Profile &amp; Settings</span></a>
+      </nav>
+
+      <div class="timer-widget" aria-label="Study session timer">
+        <div style="font-size:0.78rem;color:var(--text-secondary);">Study Session</div>
+        <div id="sidebarTimerTitle" style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">No active session</div>
+        <div id="sidebarTimerClock" class="timer-clock">00:00:00</div>
+        <div id="sidebarTimerActions"></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <i data-lucide="menu" size="18"></i>
+          </button>
+          <span id="topbarUserName" style="font-weight:600;">Student</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary btn-sm" id="quickAddBtn">
+            <i data-lucide="plus" size="16"></i> Quick Add Task
+          </button>
+          <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="Toggle color theme">
+            <i data-lucide="sun" id="themeIcon" size="18"></i>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 id="welcomeHeading">Welcome back</h1>
+            <p id="currentDateText" style="margin:0;">Loading...</p>
+          </div>
+          <div style="min-width:220px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.3rem;">
+              <span>Task completion</span>
+              <strong id="completionPctText" class="tabular">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="completionBar" style="width:0%;background:var(--success);"></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <div class="stat-card">
+            <div class="stat-label"><span>Total Tasks</span><i data-lucide="layers" size="16"></i></div>
+            <div class="stat-value" id="statTotalTasks">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Completed</span><i data-lucide="check-circle-2" size="16" style="color:var(--success);"></i></div>
+            <div class="stat-value" id="statCompletedTasks" style="color:var(--success);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Pending</span><i data-lucide="hourglass" size="16" style="color:var(--warning);"></i></div>
+            <div class="stat-value" id="statPendingTasks" style="color:var(--warning);">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Overdue</span><i data-lucide="alert-triangle" size="16" style="color:var(--danger);"></i></div>
+            <div class="stat-value" id="statOverdueTasks" style="color:var(--danger);">0</div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="card">
+            <h2 style="font-size:1.1rem;margin-bottom:1rem;">Today's Priority Tasks</h2>
+            <div id="priorityTasksList" class="task-list"></div>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.1rem;margin-bottom:1rem;">Weekly Productivity</h2>
+            <div class="chart-box">
+              <canvas id="weeklyChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="font-size:1.1rem;margin-bottom:1rem;">Upcoming Deadlines</h2>
+          <div id="upcomingDeadlinesList" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Add Task Modal -->
+  <div class="modal-backdrop" id="quickTaskModal" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="quickModalTitle" style="font-size:1.2rem;margin:0;">Quick Add Task</h2>
+        <button type="button" class="btn-icon" id="closeQuickModalBtn" aria-label="Close modal">
+          <i data-lucide="x" size="18"></i>
+        </button>
+      </div>
+      <form id="quickTaskForm">
+        <div class="form-group">
+          <label class="form-label" for="qtTitle">Task title</label>
+          <input type="text" id="qtTitle" class="form-control" required maxlength="200">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qtSubject">Subject</label>
+            <input type="text" id="qtSubject" class="form-control" required maxlength="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qtCategory">Category</label>
+            <select id="qtCategory" class="form-control" required>
+              <option value="ASSIGNMENT">Assignment</option>
+              <option value="EXAMINATION">Examination</option>
+              <option value="PROJECT">Project</option>
+              <option value="LAB_WORK">Lab Work</option>
+              <option value="PRESENTATION">Presentation</option>
+              <option value="REVISION">Revision</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qtDate">Deadline date</label>
+            <input type="date" id="qtDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qtTime">Deadline time</label>
+            <input type="time" id="qtTime" class="form-control" value="23:59" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="qtMinutes">Estimated minutes</label>
+            <input type="number" id="qtMinutes" class="form-control" min="15" max="6000" value="90" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qtDifficulty">Difficulty</label>
+            <select id="qtDifficulty" class="form-control" required>
+              <option value="EASY">Easy</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HARD">Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qtDescription">Description (optional)</label>
+          <textarea id="qtDescription" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

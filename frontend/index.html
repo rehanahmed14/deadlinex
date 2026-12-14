@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeadlineX — Student Deadline &amp; Study Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-icon"><i data-lucide="calendar-clock" size="18"></i></span>
+        <span>DeadlineX</span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:0.75rem;">
+        <button type="button" class="btn-icon" id="landingThemeBtn" aria-label="Toggle color theme">
+          <i data-lucide="sun" id="landingThemeIcon" size="18"></i>
+        </button>
+        <a href="login.html" class="btn btn-secondary btn-sm">Log in</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Create account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="landing-container">
+    <section class="hero-split">
+      <div>
+        <h1 class="hero-title">Academic deadlines, ranked by urgency and study hours.</h1>
+        <p class="hero-subtitle">
+          DeadlineX calculates which assignments, exams, and lab records need attention today, then builds a daily study timetable that fits inside the hours you actually have.
+        </p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary">Get started</a>
+          <a href="login.html" class="btn btn-secondary">Log in to workspace</a>
+        </div>
+      </div>
+
+      <aside class="formula-card" aria-label="Priority calculation weights">
+        <h2 style="font-size:1.15rem;margin-bottom:0.75rem;">How DeadlineX scores every task</h2>
+        <div class="formula-row">
+          <span>Deadline Urgency</span>
+          <strong>50% weight</strong>
+        </div>
+        <div class="formula-row">
+          <span>Time Pressure vs. Available Hours</span>
+          <strong>30% weight</strong>
+        </div>
+        <div class="formula-row">
+          <span>Task Difficulty</span>
+          <strong>20% weight</strong>
+        </div>
+        <div class="formula-row">
+          <span>Overdue Tasks</span>
+          <span class="badge badge-critical">Marked Critical</span>
+        </div>
+      </aside>
+    </section>
+
+    <section aria-label="Core capabilities">
+      <div class="feature-grid">
+        <div class="card">
+          <h3 style="font-size:1.05rem;">Priority Engine</h3>
+          <p style="margin:0;">Ranks pending work from 0 to 100 using remaining hours, difficulty, and your daily study capacity.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.05rem;">Capacity-Aware Planner</h3>
+          <p style="margin:0;">Distributes study blocks across your week without overlapping sessions or exceeding daily hour limits.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.05rem;">Session Timer &amp; Alerts</h3>
+          <p style="margin:0;">Logs actual study time per subject and triggers reminders 3 days, 1 day, and 1 hour before due dates.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const saved = localStorage.getItem('dx_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+    const icon = document.getElementById('landingThemeIcon');
+    if (icon) icon.setAttribute('data-lucide', saved === 'dark' ? 'sun' : 'moon');
+    if (window.lucide) lucide.createIcons();
+
+    document.getElementById('landingThemeBtn')?.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('dx_theme', next);
+      icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

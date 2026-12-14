@@ -1,0 +1,22 @@
+# Maven / Java build outputs
+backend/target/
+*.jar
+*.war
+*.class
+
+# Local environment & logs
+.env
+*.log
+*.pid
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db

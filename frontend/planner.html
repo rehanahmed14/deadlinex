@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Study Planner — DeadlineX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar">
+      <a href="dashboard.html" class="brand-mark">
+        <span class="brand-icon"><i data-lucide="calendar-clock" size="18"></i></span>
+        <span>DeadlineX</span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard"><span class="nav-link-inner"><i data-lucide="layout-dashboard" size="18"></i>Dashboard</span></a>
+        <a href="tasks.html" class="nav-link" data-page="tasks"><span class="nav-link-inner"><i data-lucide="check-square" size="18"></i>My Tasks</span></a>
+        <a href="planner.html" class="nav-link" data-page="planner"><span class="nav-link-inner"><i data-lucide="clock" size="18"></i>Study Planner</span></a>
+        <a href="calendar.html" class="nav-link" data-page="calendar"><span class="nav-link-inner"><i data-lucide="calendar" size="18"></i>Calendar</span></a>
+        <a href="notifications.html" class="nav-link" data-page="notifications">
+          <span class="nav-link-inner"><i data-lucide="bell" size="18"></i>Notifications</span>
+          <span class="nav-badge hidden" id="sidebarNotifBadge">0</span>
+        </a>
+        <a href="analytics.html" class="nav-link" data-page="analytics"><span class="nav-link-inner"><i data-lucide="bar-chart-3" size="18"></i>Analytics</span></a>
+        <a href="profile.html" class="nav-link" data-page="profile"><span class="nav-link-inner"><i data-lucide="settings" size="18"></i>Profile &amp; Settings</span></a>
+      </nav>
+      <div class="timer-widget">
+        <div style="font-size:0.78rem;color:var(--text-secondary);">Study Session</div>
+        <div id="sidebarTimerTitle" style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">No active session</div>
+        <div id="sidebarTimerClock" class="timer-clock">00:00:00</div>
+        <div id="sidebarTimerActions"></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <i data-lucide="menu" size="18"></i>
+          </button>
+          <span id="topbarUserName" style="font-weight:600;">Student</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="Toggle color theme">
+            <i data-lucide="sun" id="themeIcon" size="18"></i>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Smart Study Planner</h1>
+            <p id="plannerSummaryText" style="margin:0;">Loading study schedule...</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+            <input type="number" id="overrideHoursInput" class="form-control" style="width:155px;" min="0.5" max="16" step="0.5" placeholder="Daily hrs (optional)" aria-label="Override daily study hours">
+            <button type="button" class="btn btn-secondary" id="generateTodayBtn">Generate Today</button>
+            <button type="button" class="btn btn-primary" id="generateWeekBtn">Generate Weekly Plan</button>
+          </div>
+        </div>
+
+        <div id="plannerWarnings"></div>
+
+        <div class="dashboard-grid">
+          <div id="scheduleTimeline"></div>
+          <aside class="card" style="align-self:start;">
+            <h2 style="font-size:1.1rem;margin-bottom:0.85rem;">Unallocated Tasks</h2>
+            <div id="unallocatedTasksList"></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reschedule Modal -->
+  <div class="modal-backdrop" id="rescheduleModal" role="dialog" aria-modal="true" aria-labelledby="rescheduleTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="rescheduleTitle" style="font-size:1.2rem;margin:0;">Reschedule Study Session</h2>
+        <button type="button" class="btn-icon" id="closeRescheduleModalBtn" aria-label="Close modal">
+          <i data-lucide="x" size="18"></i>
+        </button>
+      </div>
+      <form id="rescheduleForm">
+        <input type="hidden" id="rescheduleSessionId">
+        <div class="form-group">
+          <label class="form-label" for="rsDate">Date</label>
+          <input type="date" id="rsDate" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="rsStart">Start time</label>
+            <input type="time" id="rsStart" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rsEnd">End time</label>
+            <input type="time" id="rsEnd" class="form-control" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save New Time</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

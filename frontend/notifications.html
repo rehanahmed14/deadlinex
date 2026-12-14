@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — DeadlineX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar">
+      <a href="dashboard.html" class="brand-mark">
+        <span class="brand-icon"><i data-lucide="calendar-clock" size="18"></i></span>
+        <span>DeadlineX</span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="dashboard.html" class="nav-link" data-page="dashboard"><span class="nav-link-inner"><i data-lucide="layout-dashboard" size="18"></i>Dashboard</span></a>
+        <a href="tasks.html" class="nav-link" data-page="tasks"><span class="nav-link-inner"><i data-lucide="check-square" size="18"></i>My Tasks</span></a>
+        <a href="planner.html" class="nav-link" data-page="planner"><span class="nav-link-inner"><i data-lucide="clock" size="18"></i>Study Planner</span></a>
+        <a href="calendar.html" class="nav-link" data-page="calendar"><span class="nav-link-inner"><i data-lucide="calendar" size="18"></i>Calendar</span></a>
+        <a href="notifications.html" class="nav-link" data-page="notifications">
+          <span class="nav-link-inner"><i data-lucide="bell" size="18"></i>Notifications</span>
+          <span class="nav-badge hidden" id="sidebarNotifBadge">0</span>
+        </a>
+        <a href="analytics.html" class="nav-link" data-page="analytics"><span class="nav-link-inner"><i data-lucide="bar-chart-3" size="18"></i>Analytics</span></a>
+        <a href="profile.html" class="nav-link" data-page="profile"><span class="nav-link-inner"><i data-lucide="settings" size="18"></i>Profile &amp; Settings</span></a>
+      </nav>
+      <div class="timer-widget">
+        <div style="font-size:0.78rem;color:var(--text-secondary);">Study Session</div>
+        <div id="sidebarTimerTitle" style="font-size:0.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">No active session</div>
+        <div id="sidebarTimerClock" class="timer-clock">00:00:00</div>
+        <div id="sidebarTimerActions"></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <i data-lucide="menu" size="18"></i>
+          </button>
+          <span id="topbarUserName" style="font-weight:600;">Student</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-icon" id="themeToggleBtn" aria-label="Toggle color theme">
+            <i data-lucide="sun" id="themeIcon" size="18"></i>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Log out</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Notifications</h1>
+            <p style="margin:0;">Automated reminders at 3 days, 1 day, 1 hour before deadline, and overdue alerts.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="markAllReadBtn">Mark all as read</button>
+        </div>
+
+        <section id="notificationsList"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>
