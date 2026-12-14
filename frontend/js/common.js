@@ -14,14 +14,43 @@ function showToast(message, type = 'info') {
     container = document.createElement('div');
     container.id = 'toastContainer';
     container.className = 'toast-container';
+    container.setAttribute('aria-live', 'polite');
     document.body.appendChild(container);
+  }
+  while (container.children.length >= 3) {
+    container.firstElementChild.remove();
   }
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  toast.textContent = message;
+  toast.innerHTML = `
+    <div class="toast-header">
+      <span>${escapeHtml(message)}</span>
+      <button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+  `;
+  toast.querySelector('.toast-close').addEventListener('click', () => toast.remove());
   container.appendChild(toast);
-  setTimeout(() => toast.remove(), 3800);
+  setTimeout(() => {
+    if (toast.isConnected) toast.remove();
+  }, 4200);
 }
+
+// Global Escape key handler to close any open modal or mobile drawer
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.modal-backdrop.open').forEach((modal) => {
+    modal.classList.remove('open');
+  });
+  const sidebar = document.getElementById('appSidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  if (sidebar?.classList.contains('open')) {
+    sidebar.classList.remove('open');
+    overlay?.classList.remove('open');
+    menuBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+});
 
 function requireAuth() {
   if (!api.getUser()) {
@@ -170,14 +199,19 @@ async function initAppShell(activePage) {
       sidebar.classList.remove('open');
       overlay.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
     };
     menuBtn.addEventListener('click', () => {
       const opening = !sidebar.classList.contains('open');
       sidebar.classList.toggle('open', opening);
       overlay.classList.toggle('open', opening);
       menuBtn.setAttribute('aria-expanded', String(opening));
+      document.body.style.overflow = opening ? 'hidden' : '';
     });
     overlay.addEventListener('click', closeDrawer);
+    sidebar.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
   }
 
   document.querySelectorAll('.sidebar-nav .nav-link').forEach((link) => {
@@ -229,7 +263,7 @@ async function checkAndPopupNotifications() {
       const freshUnread = (list || []).filter((n) => !n.read && !seen.has(n.id));
 
       freshUnread.slice(0, 3).forEach((n) => {
-        showToast(`${n.title} — ${n.message}`, n.type === 'OVERDUE' ? 'error' : 'info');
+        showToast(`${n.title}: ${n.message}`, n.type === 'OVERDUE' ? 'error' : 'info');
         seen.add(n.id);
       });
       freshUnread.forEach((n) => seen.add(n.id));

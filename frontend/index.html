@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DeadlineX — Student Deadline &amp; Study Planner</title>
+  <title>DeadlineX | Student Deadline and Study Planner</title>
+  <meta name="description" content="Academic task manager that ranks assignments, exams, and lab work by deadline urgency, difficulty, and available daily study hours.">
+  <meta property="og:title" content="DeadlineX | Student Deadline and Study Planner">
+  <meta property="og:description" content="Rank academic deadlines and generate realistic daily study timetables with Spring Boot and MySQL.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -15,7 +20,7 @@
         <span class="brand-icon"><i data-lucide="calendar-clock" size="18"></i></span>
         <span>DeadlineX</span>
       </a>
-      <nav style="display:flex;align-items:center;gap:0.75rem;">
+      <nav style="display:flex;align-items:center;gap:0.75rem;" aria-label="Landing navigation">
         <button type="button" class="btn-icon" id="landingThemeBtn" aria-label="Toggle color theme">
           <i data-lucide="sun" id="landingThemeIcon" size="18"></i>
         </button>
@@ -33,45 +38,75 @@
           DeadlineX calculates which assignments, exams, and lab records need attention today, then builds a daily study timetable that fits inside the hours you actually have.
         </p>
         <div class="hero-actions">
-          <a href="register.html" class="btn btn-primary">Get started</a>
-          <a href="login.html" class="btn btn-secondary">Log in to workspace</a>
+          <a href="register.html" class="btn btn-primary">Create free account</a>
+          <a href="login.html" class="btn btn-secondary">Try demo workspace</a>
         </div>
       </div>
 
-      <aside class="formula-card" aria-label="Priority calculation weights">
-        <h2 style="font-size:1.15rem;margin-bottom:0.75rem;">How DeadlineX scores every task</h2>
-        <div class="formula-row">
-          <span>Deadline Urgency</span>
-          <strong>50% weight</strong>
+      <aside class="formula-card" aria-label="Interactive priority score preview">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <h2 style="font-size:1.1rem;margin:0;">Live Priority Calculator</h2>
+          <span id="simBadge" class="badge badge-high tabular">HIGH (68.0)</span>
         </div>
-        <div class="formula-row">
-          <span>Time Pressure vs. Available Hours</span>
-          <strong>30% weight</strong>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="simHoursLeft">Hours until deadline</label>
+            <input type="number" id="simHoursLeft" class="form-control tabular" min="0" max="500" value="30">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="simDifficulty">Difficulty</label>
+            <select id="simDifficulty" class="form-control">
+              <option value="20">Easy (20)</option>
+              <option value="50">Medium (50)</option>
+              <option value="80" selected>Hard (80)</option>
+            </select>
+          </div>
         </div>
-        <div class="formula-row">
-          <span>Task Difficulty</span>
-          <strong>20% weight</strong>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="simEstMins">Estimated minutes</label>
+            <input type="number" id="simEstMins" class="form-control tabular" min="15" max="1200" value="180">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="simDailyHrs">Daily study hours</label>
+            <input type="number" id="simDailyHrs" class="form-control tabular" min="1" max="14" step="0.5" value="4">
+          </div>
         </div>
-        <div class="formula-row">
-          <span>Overdue Tasks</span>
-          <span class="badge badge-critical">Marked Critical</span>
+
+        <div style="border-top:1px solid var(--border-color);padding-top:0.75rem;font-size:0.88rem;">
+          <div class="formula-row">
+            <span>Urgency (50% weight)</span>
+            <strong id="simUrgencyOut" class="tabular">75</strong>
+          </div>
+          <div class="formula-row">
+            <span>Difficulty (20% weight)</span>
+            <strong id="simDiffOut" class="tabular">80</strong>
+          </div>
+          <div class="formula-row">
+            <span>Time Pressure (30% weight)</span>
+            <strong id="simTimeOut" class="tabular">60</strong>
+          </div>
         </div>
       </aside>
     </section>
 
-    <section aria-label="Core capabilities">
-      <div class="feature-grid">
+    <section aria-label="Core capabilities" style="margin-top:1.5rem;">
+      <div class="dashboard-grid" style="margin-bottom:0;">
         <div class="card">
-          <h3 style="font-size:1.05rem;">Priority Engine</h3>
-          <p style="margin:0;">Ranks pending work from 0 to 100 using remaining hours, difficulty, and your daily study capacity.</p>
+          <h2 style="font-size:1.1rem;">Capacity-Aware Study Timetable</h2>
+          <p>
+            Configure how many hours you can study each day of the week. DeadlineX schedules urgent tasks first, avoids overlapping blocks, warns you when deadlines exceed available hours, and lets you reschedule any block manually.
+          </p>
+          <a href="login.html" class="btn btn-secondary btn-sm">Open Study Planner</a>
         </div>
         <div class="card">
-          <h3 style="font-size:1.05rem;">Capacity-Aware Planner</h3>
-          <p style="margin:0;">Distributes study blocks across your week without overlapping sessions or exceeding daily hour limits.</p>
-        </div>
-        <div class="card">
-          <h3 style="font-size:1.05rem;">Session Timer &amp; Alerts</h3>
-          <p style="margin:0;">Logs actual study time per subject and triggers reminders 3 days, 1 day, and 1 hour before due dates.</p>
+          <h2 style="font-size:1.1rem;">Alerts, Focus Timer &amp; Analytics</h2>
+          <p style="margin-bottom:0.75rem;">
+            Receive automated reminders 3 days, 1 day, and 1 hour before due dates (in-app and optional WhatsApp), track actual study sessions per subject, and compare estimated vs. actual hours.
+          </p>
+          <a href="register.html" class="btn btn-secondary btn-sm">Start tracking</a>
         </div>
       </div>
     </section>
@@ -92,6 +127,54 @@
       icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon');
       if (window.lucide) lucide.createIcons();
     });
+
+    function updatePriorityPreview() {
+      const hours = Math.max(0, parseFloat(document.getElementById('simHoursLeft').value) || 0);
+      const diff = parseFloat(document.getElementById('simDifficulty').value) || 50;
+      const estMins = Math.max(15, parseFloat(document.getElementById('simEstMins').value) || 60);
+      const dailyHrs = Math.max(0.5, parseFloat(document.getElementById('simDailyHrs').value) || 4);
+
+      let urgency = 10;
+      if (hours <= 0) urgency = 100;
+      else if (hours < 24) urgency = 90;
+      else if (hours < 48) urgency = 75;
+      else if (hours <= 96) urgency = 50;
+      else if (hours <= 168) urgency = 30;
+
+      const remainingDays = Math.max(hours / 24.0, 0.25);
+      const totalAvailMins = dailyHrs * 60.0 * remainingDays;
+      const timeReq = hours <= 0
+        ? 100
+        : Math.round(Math.min(100, Math.max(5, (estMins / Math.max(totalAvailMins, 1)) * 100)) * 10) / 10;
+
+      let score = Math.round(((urgency * 0.5) + (diff * 0.2) + (timeReq * 0.3)) * 10) / 10;
+      let level = 'LOW';
+      let cls = 'badge-low';
+      if (hours <= 0 || score >= 75) {
+        score = hours <= 0 ? Math.max(score, 75) : score;
+        level = 'CRITICAL';
+        cls = 'badge-critical';
+      } else if (score >= 50) {
+        level = 'HIGH';
+        cls = 'badge-high';
+      } else if (score >= 25) {
+        level = 'MEDIUM';
+        cls = 'badge-medium';
+      }
+
+      document.getElementById('simUrgencyOut').textContent = urgency;
+      document.getElementById('simDiffOut').textContent = diff;
+      document.getElementById('simTimeOut').textContent = timeReq;
+      const badge = document.getElementById('simBadge');
+      badge.className = `badge ${cls} tabular`;
+      badge.textContent = `${level} (${score.toFixed(1)})`;
+    }
+
+    ['simHoursLeft', 'simDifficulty', 'simEstMins', 'simDailyHrs'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', updatePriorityPreview);
+      document.getElementById(id)?.addEventListener('change', updatePriorityPreview);
+    });
+    updatePriorityPreview();
   </script>
 </body>
 </html>
